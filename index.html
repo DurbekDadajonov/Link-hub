@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kursga Ro'yxatdan O'tish</title>
+  <meta name="description" content="Professional kurslarga ro'yxatdan o'tish portal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-wrapper">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="course-icon"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      </div>
+      <h1 class="page-title">Professional Kursga<br>Ro'yxatdan o'tish</h1>
+      <p class="subtitle">O'z kelajagingiz sari ilk qadamni qo'ying!</p>
+    </header>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        </div>
+        <span class="feature-text">Sertifikat<br>beriladi</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <span class="feature-text">Umrbod<br>ruxsat</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <span class="feature-text">Kuchli<br>mentorlar</span>
+      </div>
+    </section>
+
+    <!-- Registration Form -->
+    <form id="registration-form" class="registration-form">
+      
+      <div class="form-group">
+        <label for="fullName">To'liq ism-sharifingiz</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Ism va Familiya" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phoneNumber">Telefon raqamingiz</label>
+        <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="+998 (__) ___-__-__" required>
+      </div>
+
+      <div class="form-group">
+        <label for="courseLevel">Kurs darajasi</label>
+        <div class="select-wrapper">
+          <select id="courseLevel" name="courseLevel" required>
+            <option value="" disabled selected>Darajani tanlang</option>
+            <option value="beginner">Beginner (Boshlang'ich)</option>
+            <option value="intermediate">Intermediate (O'rta)</option>
+            <option value="advanced">Advanced (Yuqori)</option>
+          </select>
+          <div class="select-arrow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-button pulse-animation">
+        Ro'yxatdan o'tish
+      </button>
+
+    </form>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
