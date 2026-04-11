@@ -1,86 +1,344 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Kursga Ro'yxatdan O'tish</title>
-  <meta name="description" content="Professional kurslarga ro'yxatdan o'tish portal.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Link Hub - Antigravity</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            /* Telegram Theme Variables */
+            --bg-color: var(--tg-theme-bg-color, #ffffff);
+            --text-color: var(--tg-theme-text-color, #000000);
+            --hint-color: var(--tg-theme-hint-color, #999999);
+            --link-color: var(--tg-theme-link-color, #2481cc);
+            --button-color: var(--tg-theme-button-color, #2481cc);
+            --button-text-color: var(--tg-theme-button-text-color, #ffffff);
+            
+            /* Glassmorphism Variables */
+            --glass-bg: rgba(255, 255, 255, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --glass-shadow: rgba(0, 0, 0, 0.05);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --glass-bg: rgba(255, 255, 255, 0.08);
+                --glass-border: rgba(255, 255, 255, 0.1);
+                --glass-shadow: rgba(0, 0, 0, 0.2);
+            }
+        }
+        
+        /* Apply dark mode correctly if Telegram sends dark theme params */
+        body.theme-dark {
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+            background: linear-gradient(135deg, var(--bg-color), rgba(128, 128, 128, 0.05));
+            /* Disable selection */
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            flex-grow: 1;
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            padding: 10px 0;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        .logo-placeholder {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            box-shadow: 0 8px 32px var(--glass-shadow);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            overflow: hidden;
+        }
+        
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .bio {
+            font-size: 15px;
+            color: var(--hint-color);
+            margin: 0;
+            line-height: 1.4;
+            padding: 0 10px;
+        }
+
+        /* BUTTONS */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .glass-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 18px 22px;
+            color: var(--text-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px var(--glass-shadow);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            animation: fadeInUp 0.5s ease both;
+        }
+        
+        /* Staggered animation */
+        .glass-btn:nth-child(1) { animation-delay: 0.1s; }
+        .glass-btn:nth-child(2) { animation-delay: 0.2s; }
+        .glass-btn:nth-child(3) { animation-delay: 0.3s; }
+        .glass-btn:nth-child(4) { animation-delay: 0.4s; }
+        .glass-btn:nth-child(5) { animation-delay: 0.5s; }
+
+        .glass-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 2px 8px var(--glass-shadow);
+            background: rgba(128, 128, 128, 0.15);
+        }
+
+        .glass-btn .emoji {
+            font-size: 26px;
+            margin-right: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+        }
+
+        .glass-btn .text {
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .glass-btn .chevron {
+            color: var(--hint-color);
+            font-size: 20px;
+            font-weight: 400;
+            opacity: 0.7;
+        }
+
+        /* FOOTER */
+        .social-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px 0 30px;
+            animation: fadeInUp 0.6s ease 0.6s both;
+        }
+
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 22px;
+            box-shadow: 0 4px 15px var(--glass-shadow);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .social-icon:active {
+            transform: scale(0.9);
+            background: rgba(128, 128, 128, 0.15);
+        }
+        
+        /* Keyframes */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
 </head>
 <body>
-  <div class="app-container">
-    
-    <!-- Header -->
-    <header class="header">
-      <div class="logo-wrapper">
-        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="course-icon"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-      </div>
-      <h1 class="page-title">Professional Kursga<br>Ro'yxatdan o'tish</h1>
-      <p class="subtitle">O'z kelajagingiz sari ilk qadamni qo'ying!</p>
-    </header>
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <div class="logo-placeholder">🚀</div>
+            <h1 class="project-name">Antigravity</h1>
+            <p class="bio">Zamonaviy Web va Telegram Mini Ilovalari yechimlari. Biz bilan biznesingizni raqamlashtiring.</p>
+        </header>
 
-    <!-- Features Section -->
-    <section class="features">
-      <div class="feature-item">
-        <div class="feature-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        <!-- MAIN LINKS -->
+        <div class="links-container">
+            <a href="https://t.me/telegram" class="glass-btn ext-link">
+                <span class="emoji">📢</span>
+                <span class="text">Telegram Kanalimiz</span>
+                <span class="chevron">›</span>
+            </a>
+            
+            <a href="https://instagram.com/instagram" class="glass-btn ext-link">
+                <span class="emoji">📸</span>
+                <span class="text">Instagram Sahifa</span>
+                <span class="chevron">›</span>
+            </a>
+
+            <a href="https://youtube.com/youtube" class="glass-btn ext-link">
+                <span class="emoji">🎥</span>
+                <span class="text">YouTube Video</span>
+                <span class="chevron">›</span>
+            </a>
+
+            <a href="https://example.com/portfolio" class="glass-btn ext-link">
+                <span class="emoji">💼</span>
+                <span class="text">Portfolio & Loyihalar</span>
+                <span class="chevron">›</span>
+            </a>
+
+            <a href="https://example.com/services" class="glass-btn ext-link">
+                <span class="emoji">🔥</span>
+                <span class="text">Bizning Xizmatlar</span>
+                <span class="chevron">›</span>
+            </a>
         </div>
-        <span class="feature-text">Sertifikat<br>beriladi</span>
-      </div>
-      <div class="feature-item">
-        <div class="feature-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+
+        <!-- FOOTER ICONS -->
+        <div class="social-footer">
+            <a href="https://t.me/durov" class="social-icon ext-link" aria-label="Telegram">✈️</a>
+            <a href="https://github.com/github" class="social-icon ext-link" aria-label="GitHub">💻</a>
+            <a href="mailto:info@example.com" class="social-icon ext-link" aria-label="Email">✉️</a>
         </div>
-        <span class="feature-text">Umrbod<br>ruxsat</span>
-      </div>
-      <div class="feature-item">
-        <div class="feature-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
-        <span class="feature-text">Kuchli<br>mentorlar</span>
-      </div>
-    </section>
+    </div>
 
-    <!-- Registration Form -->
-    <form id="registration-form" class="registration-form">
-      
-      <div class="form-group">
-        <label for="fullName">To'liq ism-sharifingiz</label>
-        <input type="text" id="fullName" name="fullName" placeholder="Ism va Familiya" required>
-      </div>
+    <!-- TWA SCRIPTS -->
+    <script>
+        // Init Telegram Web App API
+        const tg = window.Telegram.WebApp;
+        
+        // Setup initial configuration
+        tg.expand(); // Expand to maximum height
+        tg.enableClosingConfirmation(); // Prevent accidental closing
+        
+        // Set Theme Class
+        if (tg.colorScheme === 'dark') {
+            document.body.classList.add('theme-dark');
+        }
+        
+        // Listen to theme changes
+        tg.onEvent('themeChanged', function() {
+            if (tg.colorScheme === 'dark') {
+                document.body.classList.add('theme-dark');
+            } else {
+                document.body.classList.remove('theme-dark');
+            }
+            // Update MainButton colors if needed
+            tg.MainButton.setParams({
+                color: tg.themeParams.button_color || '#2481cc',
+                text_color: tg.themeParams.button_text_color || '#ffffff'
+            });
+        });
 
-      <div class="form-group">
-        <label for="phoneNumber">Telefon raqamingiz</label>
-        <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="+998 (__) ___-__-__" required>
-      </div>
+        // Setup Telegram Main Button
+        tg.MainButton.setText("ALOQA / BOTGA QAYTISH");
+        tg.MainButton.show();
+        
+        // Main Button Click Event
+        tg.MainButton.onClick(function() {
+            // Haptic feedback (Medium impact)
+            tg.HapticFeedback.impactOccurred('medium');
+            
+            // Send data back to the bot
+            tg.sendData(JSON.stringify({
+                action: "contact_support",
+                source: "link_hub"
+            }));
+            
+            // Optionally close the web app after sending data
+            // tg.close();
+        });
 
-      <div class="form-group">
-        <label for="courseLevel">Kurs darajasi</label>
-        <div class="select-wrapper">
-          <select id="courseLevel" name="courseLevel" required>
-            <option value="" disabled selected>Darajani tanlang</option>
-            <option value="beginner">Beginner (Boshlang'ich)</option>
-            <option value="intermediate">Intermediate (O'rta)</option>
-            <option value="advanced">Advanced (Yuqori)</option>
-          </select>
-          <div class="select-arrow">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </div>
-        </div>
-      </div>
+        // Handle External Links with Haptic Feedback
+        const extLinks = document.querySelectorAll('.ext-link');
+        
+        extLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Haptic feedback (Light impact for regular buttons)
+                tg.HapticFeedback.impactOccurred('light');
+                
+                const url = this.getAttribute('href');
+                
+                if (url && url !== '#') {
+                    // Try to safely open external link via TG API
+                    try {
+                        tg.openLink(url);
+                    } catch (error) {
+                        console.error('Failed to open link via TWA API', error);
+                        // Fallback completely to window.open
+                        window.open(url, '_blank', 'noopener,noreferrer');
+                    }
+                }
+            });
+        });
 
-      <button type="submit" class="submit-button pulse-animation">
-        Ro'yxatdan o'tish
-      </button>
-
-    </form>
-
-  </div>
-
-  <script src="script.js"></script>
+        // Let Telegram know the Web App is ready to be displayed
+        tg.ready();
+    </script>
 </body>
 </html>
